@@ -1,0 +1,181 @@
+{
+  "nota": "sintético: posterior inicial ajustada a dados simulados; contextos ilustrativos",
+  "warmstart": {
+    "path": "warmstart/ts_hybrid-v2-c0.1.json",
+    "sha256": "fe595603b13258cf56f98ab4bb60c781afc66f605a6b2292b57fba97e7b9cb1a",
+    "posterior_digest": "ca3ee44db18928d3"
+  },
+  "custo": 0.1,
+  "p_min": 0.05,
+  "p_max": 0.9,
+  "n_sorteios": 20000,
+  "seed": 0,
+  "spyno_service_commit": "e1fce354d238af8fb9c27d2d47cd50df81f176f1",
+  "contextos": {
+    "livre_noite": {
+      "contexto": {
+        "valence_pos": 1.0,
+        "is_weekend": 0.0,
+        "recency": 0.8270874753469162,
+        "already_trained": 0.0,
+        "streak_norm": 0.07142857142857142,
+        "emp_adhesion": 0.4,
+        "fatigue": 0.1,
+        "notifs_today": 1.0,
+        "fbm_obs": 0.0,
+        "in_free_window": 1.0,
+        "morning": 0.0,
+        "midday": 0.0,
+        "evening": 1.0
+      },
+      "p_treino_sem_notificar_media": 0.14383544514119045,
+      "ganho_medio": {
+        "spark": 0.12504655928313332,
+        "facilitator": 0.06124702885046072,
+        "signal": 0.12922348166382036
+      },
+      "ganho_p05_p95": {
+        "spark": [
+          -0.05387956265845377,
+          0.3830943722414825
+        ],
+        "facilitator": [
+          -0.09381977298667238,
+          0.31277080956087683
+        ],
+        "signal": [
+          -0.06191538752253854,
+          0.4095668720319532
+        ]
+      },
+      "pi_ts": {
+        "nao_notificar": 0.2546,
+        "spark": 0.29495,
+        "facilitator": 0.1297,
+        "signal": 0.32075
+      },
+      "p_envio_ts": 0.7454,
+      "p_envio_apos_clipping": 0.7454
+    },
+    "ocupado_dia": {
+      "contexto": {
+        "valence_pos": 1.0,
+        "is_weekend": 0.0,
+        "recency": 0.8270874753469162,
+        "already_trained": 0.0,
+        "streak_norm": 0.07142857142857142,
+        "emp_adhesion": 0.4,
+        "fatigue": 0.1,
+        "notifs_today": 1.0,
+        "fbm_obs": 0.0,
+        "in_free_window": 0.0,
+        "morning": 0.0,
+        "midday": 1.0,
+        "evening": 0.0
+      },
+      "p_treino_sem_notificar_media": 0.01070007762992364,
+      "ganho_medio": {
+        "spark": -0.0036525421791680046,
+        "facilitator": 0.006447755005443214,
+        "signal": -0.002136535401737241
+      },
+      "ganho_p05_p95": {
+        "spark": [
+          -0.009824274084599906,
+          0.006132211496594131
+        ],
+        "facilitator": [
+          -0.006759274646570447,
+          0.032976121263992866
+        ],
+        "signal": [
+          -0.00944594569233472,
+          0.01060868383278713
+        ]
+      },
+      "pi_ts": {
+        "nao_notificar": 0.99825,
+        "spark": 0.0,
+        "facilitator": 0.00175,
+        "signal": 0.0
+      },
+      "p_envio_ts": 0.00175,
+      "p_envio_apos_clipping": 0.05
+    }
+  },
+  "painel_c": [
+    {
+      "sorteio": 1,
+      "ganhos": {
+        "spark": 0.2106385482865018,
+        "facilitator": 0.18513674894199666,
+        "signal": 0.0962403108777969
+      },
+      "decisao": "spark"
+    },
+    {
+      "sorteio": 2,
+      "ganhos": {
+        "spark": 0.0049532204175360695,
+        "facilitator": -0.07854542322475341,
+        "signal": -0.10781147523038698
+      },
+      "decisao": "não envia"
+    },
+    {
+      "sorteio": 3,
+      "ganhos": {
+        "spark": -0.01488341357945902,
+        "facilitator": -0.04501854684136787,
+        "signal": -0.07375220914046528
+      },
+      "decisao": "não envia"
+    },
+    {
+      "sorteio": 4,
+      "ganhos": {
+        "spark": -0.042510804319157214,
+        "facilitator": 0.051126507306090835,
+        "signal": 0.10294286210879197
+      },
+      "decisao": "signal"
+    },
+    {
+      "sorteio": 5,
+      "ganhos": {
+        "spark": 0.1538179260262772,
+        "facilitator": -0.020119486417175994,
+        "signal": 0.0024184321264609093
+      },
+      "decisao": "spark"
+    },
+    {
+      "sorteio": 6,
+      "ganhos": {
+        "spark": 0.3964185204217128,
+        "facilitator": 0.18111618539147223,
+        "signal": 0.019464623909574555
+      },
+      "decisao": "spark"
+    },
+    {
+      "sorteio": 7,
+      "ganhos": {
+        "spark": 0.11360934535105446,
+        "facilitator": 0.17925323672240243,
+        "signal": 0.1367193641001195
+      },
+      "decisao": "facilitator"
+    },
+    {
+      "sorteio": 8,
+      "ganhos": {
+        "spark": -0.0297902445605778,
+        "facilitator": -0.05413864121228698,
+        "signal": -0.022051620249314077
+      },
+      "decisao": "não envia"
+    }
+  ],
+  "pdf_sha256": "516c888a848dafb783c77885f802e246ec60b8d33f4d24a826f6bf9a2b80a6cc"
+}

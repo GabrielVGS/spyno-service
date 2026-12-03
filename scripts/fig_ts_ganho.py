@@ -141,7 +141,7 @@ def main() -> None:
     bins = np.linspace(min(lo, -0.02), max(hi, COST + 0.05), 70)
     eixos = []
     for j, nome in enumerate(CONTEXTOS):
-        ax = fig.add_subplot(gs[0, j], sharey=eixos[0] if eixos else None)
+        ax = fig.add_subplot(gs[0, j])
         eixos.append(ax)
         for i, t in enumerate(TIPOS):
             ax.hist(ganhos[nome][:, i], bins=bins, density=True, histtype="step",
@@ -151,14 +151,20 @@ def main() -> None:
                 fontsize=7.5, color=INK, va="top", ha="left")
         ax.axvline(0, color=GRID, lw=0.8, zorder=0)
         r = res[nome]
-        ax.text(0.98, 0.62, f"envia em {pct(r['p_envio_ts'])}\ndos sorteios",
-                transform=ax.transAxes, ha="right", va="top", fontsize=7.5, color=INK2)
+        if r["p_envio_ts"] >= 0.01:
+            txt = f"envia em {pct(r['p_envio_ts'])}\ndos sorteios"
+        else:
+            txt = (f"envia em menos de 1%\ndos sorteios; com o piso\n"
+                   f"$p_{{\\min}}$, em {pct(r['p_envio_apos_clipping'])}")
+        ax.text(0.98, 0.72, txt, transform=ax.transAxes, ha="right", va="top", fontsize=7.5,
+                color=INK2)
         ax.set_title(TITULOS[nome], loc="left")
-        ax.set_xlabel("ganho sorteado na probabilidade de treino")
+        ax.set_xlabel("ganho sorteado")
         ax.set_yticks([])
         ax.spines["left"].set_visible(False)
         ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _p: num(v, 2)))
-    eixos[0].legend(loc="upper right", bbox_to_anchor=(1.0, 0.98), handlelength=1.4)
+    fig.legend(*eixos[0].get_legend_handles_labels(), loc="upper center", ncol=3,
+               bbox_to_anchor=(0.5, 1.03), handlelength=1.6)
 
     # (c) os primeiros sorteios do contexto (a)
     nome = "livre_noite"
@@ -178,16 +184,12 @@ def main() -> None:
         sorteios.append({"sorteio": s + 1, "ganhos": {t: float(g[s, i]) for i, t in
                                                        enumerate(TIPOS)}, "decisao": rot})
     ymin = min(-0.01, float(g.min()) - 0.02)
-    for s in range(args.draws):
-        rot = sorteios[s]["decisao"]
-        ax.text(s + 1, ymin, rot, ha="center", va="top", fontsize=7.5,
-                color=INK if rot != "não envia" else INK2)
     ax.set_xlim(0.4, args.draws + 0.7)
-    ax.set_ylim(ymin - 0.035, max(float(g.max()) + 0.02, COST + 0.03))
+    ax.set_ylim(ymin, max(float(g.max()) + 0.02, COST + 0.03))
     ax.set_xticks(range(1, args.draws + 1))
-    ax.set_xticklabels([f"{s}º" for s in range(1, args.draws + 1)])
-    ax.tick_params(axis="x", length=0, pad=14)
-    ax.set_xlabel("sorteio da posterior no contexto (a); abaixo, a decisão")
+    ax.set_xticklabels([f"{d['sorteio']}º\n{d['decisao']}" for d in sorteios], fontsize=7)
+    ax.tick_params(axis="x", length=0, pad=4)
+    ax.set_xlabel("sorteio da posterior no contexto (a) e decisão")
     ax.set_ylabel("ganho sorteado")
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _p: num(v, 2)))
     ax.set_title("(c) primeiros sorteios: envia o gatilho de maior ganho, se ele passar de c",
