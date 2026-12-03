@@ -10,7 +10,8 @@
   "p_max": 0.9,
   "n_sorteios": 20000,
   "seed": 0,
-  "spyno_service_commit": "e1fce354d238af8fb9c27d2d47cd50df81f176f1",
+  "spyno_service_commit": "8304cc4ea0e09a306072ad6dcbcd2da91c3bc727",
+  "arvore_suja": false,
   "contextos": {
     "livre_noite": {
       "contexto": {
@@ -177,5 +178,5 @@
       "decisao": "não envia"
     }
   ],
-  "pdf_sha256": "516c888a848dafb783c77885f802e246ec60b8d33f4d24a826f6bf9a2b80a6cc"
+  "pdf_sha256": "59a68b043c1641262b3f95ee533daad905844a326e8f6d0c567987863629bbbf"
 }
