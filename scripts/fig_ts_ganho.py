@@ -11,7 +11,7 @@ inicial do serviço (`warmstart/ts_hybrid-v2-c0.1.json`, a mesma do docker-compo
 parâmetros dela, como o serviço faz a cada decisão.
 
 Para cada sorteio θ̃, o ganho do gatilho k é σ(θ̃ᵀφ(x,k)) − σ(θ̃ᵀφ(x,0)): o aumento da
-probabilidade de treino sobre não notificar. A regra do TS com custo (Equação 10 do TCC) envia o
+probabilidade de treino sobre não notificar. A regra do TS com custo (equação `eq:ts-uplift` do TCC) envia o
 gatilho de maior ganho quando esse ganho passa de c; senão, abstém-se. A figura mostra (a, b) a
 distribuição do ganho em dois contextos e (c) os primeiros sorteios do contexto (a), sem escolha
 a dedo. Os contextos são ilustrativos, com valores típicos dos atributos; o resultado é sintético
@@ -196,17 +196,21 @@ def main() -> None:
                  loc="left")
 
     pdf = args.out / "fig-ts-ganho.pdf"
-    fig.savefig(pdf, bbox_inches="tight")
+    fig.savefig(pdf, bbox_inches="tight", metadata={"CreationDate": None})
     fig.savefig(args.out / "fig-ts-ganho.png", dpi=150, bbox_inches="tight")
 
     commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True,
                             text=True).stdout.strip()
+    sujo = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--", "scripts",
+                           "spyno_service", "spyno_decision", "warmstart"],
+                          capture_output=True, text=True).stdout.strip()
     out = {
         "nota": "sintético: posterior inicial ajustada a dados simulados; contextos ilustrativos",
         "warmstart": {"path": str(WARMSTART.relative_to(REPO)), "sha256": warm["sha256"],
                       "posterior_digest": warm["posterior_digest"]},
         "custo": COST, "p_min": P_MIN, "p_max": P_MAX, "n_sorteios": args.n, "seed": args.seed,
         "spyno_service_commit": commit,
+        "arvore_suja": bool(sujo),
         "contextos": res,
         "painel_c": sorteios,
         "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
